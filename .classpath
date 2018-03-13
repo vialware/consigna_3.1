@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="lib" path="core-2.3.0.jar"/>
+	<classpathentry kind="lib" path="java-json.jar"/>
+	<classpathentry kind="lib" path="javax.jar"/>
+	<classpathentry kind="lib" path="jmf-2.1.1e.jar"/>
+	<classpathentry kind="lib" path="mysql-connector-java-5.1.34-bin.jar"/>
+	<classpathentry kind="lib" path="RXTXcomm.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>
