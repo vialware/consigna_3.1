@@ -26,8 +26,8 @@ public class JFrameVideo extends JFrame {
 	private JPanel panel_video;
 	private JPanel panel_letreros;
 	private JPanel panel_info;
-	private String video_Source = "../home/pi/Videos";
-//	private String video_Source = "C:\\Users\\user\\Downloads\\video_4k.mp4";
+//	private String video_Source = "../home/pi/Videos";
+	private String video_Source = "C:\\Program Files\\consigna_3.1\\resources\\video.mp4";
 	private JPanel panel_carniceria_titulo;
 	private JLabel icono_pescado;
 	private JLabel titulo_pescaderia;
