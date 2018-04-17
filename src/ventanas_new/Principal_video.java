@@ -1,22 +1,17 @@
 package ventanas_new;
 
 import java.awt.Color;
-
 import javax.swing.JFrame;
-
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.util.ArrayList;
-
 import javax.media.CannotRealizeException;
 import javax.media.ControllerEvent;
 import javax.media.ControllerListener;
@@ -24,30 +19,16 @@ import javax.media.EndOfMediaEvent;
 import javax.media.Manager;
 import javax.media.NoPlayerException;
 import javax.media.Player;
-import javax.media.RealizeCompleteEvent;
 import javax.media.Time;
 import javax.swing.JPanel;
 import javax.swing.SwingWorker;
-
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
-
-
-
-
-
-
-
 import configure.Configure;
 
 
 public class Principal_video extends javax.swing.JFrame implements ControllerListener{
-	
-	
-	/**
-	 * 
-	 */
+
 	private static final long serialVersionUID = 1L;
 	private JPanel video_panel;
 	private counter_video co;
@@ -78,8 +59,7 @@ public class Principal_video extends javax.swing.JFrame implements ControllerLis
 			co = new counter_video();
 			co.execute();	
 			
-		}
-			 
+		}	 
 		
 		
 		// Sin bordes
@@ -154,7 +134,7 @@ public class Principal_video extends javax.swing.JFrame implements ControllerLis
 					
 					if (Configure.pantalla_doble.equals("1")){
 								
-						//Se anula cuando para activar el listener
+						//Se anula para activar el listener
 						
 						if (Configure.video_time > 0){
 							
@@ -177,7 +157,6 @@ public class Principal_video extends javax.swing.JFrame implements ControllerLis
 					Principal p = new Principal();
 					p.setModal(true); // añadido nuevo para descativar el puntero de arriba
 					p.setVisible(true);
-				//	p.setLocation(0, Configure.weigth_pixels - Configure.height_origin);
 					p.setLocation(Configure.screen_position_weight, Configure.screen_position_height);
 										
 					
@@ -247,9 +226,7 @@ public class Principal_video extends javax.swing.JFrame implements ControllerLis
 	
 	public void reboot() throws URISyntaxException, IOException{
 		
-		// Dos tipos de reboot diferentes
-		
-		
+		// Dos tipos de reboot diferentes	
 		// Hace igual que el lsitener: reinicia a partir de un minuto determinado
 		
 		co = new counter_video();
@@ -263,8 +240,7 @@ public class Principal_video extends javax.swing.JFrame implements ControllerLis
 
 	@Override
 	public void controllerUpdate(ControllerEvent ce) {
-		
-	
+			
 		if (ce instanceof EndOfMediaEvent) {
 	       		
 			mediaPlayer.setMediaTime(new Time(0));	    	

@@ -138,7 +138,7 @@ public class Configure extends JFrame{
 	
 	public static int desfase_hora = 0;
 	
-	public static String formato_fecha = "YYYY/MM/dd H:mm:ss";
+	public static String formato_fecha = "YYYY/MM/dd HH:mm:ss";
 	
 
 }
