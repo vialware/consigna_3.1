@@ -111,7 +111,7 @@ public class Operador extends JDialog {
 	private static Gestor_Preparados gestor_Preparados;
 	private static Gestor_Pendientes gestor_Pendientes;
 	
-	private static String numeroBultos;
+	//private static String numeroBultos;
 	private static int cuentaBultos = 1;
 	
 	private static JList list_devueltos;
@@ -1038,7 +1038,7 @@ public class Operador extends JDialog {
 			Interpreter interpreter = new Interpreter();
 			String armario = interpreter.interpretingQRcode(ProtocolImplScanner.CODIGO); // Saca el armario donde está el bulto y a la vez genera el objeo preparados			
 			preparado = interpreter.getPreparado(); // Rescata el objeto preparados	
-			numeroBultos = interpreter.getNUmBultos(); // Rescata el número de bultos que tiene el pedido. Puede se interesante conservarlo//
+			//numeroBultos = interpreter.getNUmBultos(); // Rescata el número de bultos que tiene el pedido. Puede se interesante conservarlo//
 			 
 			 try {
 					
@@ -1061,7 +1061,7 @@ public class Operador extends JDialog {
 			 Operador.btnOK.setVisible(true);
 		 }
 		};
-		sw.execute(); // this will start the processing on a separate thread
+		sw.execute(); // comienza el proceso en otro hilo
 		dlgProgress.setVisible(true); 
 		
 	}
@@ -1094,7 +1094,7 @@ public class Operador extends JDialog {
    
 		Map<String, String> params = new HashMap<String, String>();
         
-        String requestURL = Configure.serverPost_notify_ECOM;
+        String requestURL = url;//Configure.serverPost_notify_ECOM;
         params.put("cod_pedido", numPedido);
         params.put("estado", estado);
         params.put("fecha", fecha);

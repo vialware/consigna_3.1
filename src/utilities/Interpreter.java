@@ -563,12 +563,16 @@ public class Interpreter {
 		return value;		
 	}	
 
+/**	No se está usando en la calse Operador que es desde la que se llama
 
 	public String getNUmBultos(){
 		
 		return etiqueta.getNum_bultos();
 		
 	}
+	
+	
+**/	
 	
 	public String validaPedido (String id_pedido){
 		
