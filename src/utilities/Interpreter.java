@@ -166,7 +166,8 @@ public class Interpreter {
 			}else{
 
 				finalcount5 = i+1;
-				etiqueta.setCod_pedido(validaPedido(cod_pedido)); // Validamos aquí el pedido para que sea de al menos 9 dígitos completando con ceros		
+			//	etiqueta.setCod_pedido(validaPedido(cod_pedido)); // Validamos aquí el pedido para que sea de al menos 9 dígitos completando con ceros		
+				etiqueta.setCod_pedido(cod_pedido); // Eliminamos la validación porque los pedidos son de más de 9 dígitos ya
 				System.out.println("Pedido: " + cod_pedido);
 							
 			}
