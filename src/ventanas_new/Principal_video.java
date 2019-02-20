@@ -122,6 +122,7 @@ public class Principal_video extends javax.swing.JFrame implements ControllerLis
 		
 		try {
 			
+			System.out.println(url);
 			Manager.setHint(Manager.LIGHTWEIGHT_RENDERER, true);
 			mediaPlayer = Manager.createRealizedPlayer(url);
 			Component video = mediaPlayer.getVisualComponent();

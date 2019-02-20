@@ -176,20 +176,26 @@ public class Operador extends JDialog {
 		getContentPane().setBackground(Color.WHITE);
 		getContentPane().setLayout(null);
 		{
+		
+		
 			JPanel panel = new JPanel();
 			panel.setBorder(new LineBorder(new Color(218, 41, 28), 1, true));
 			panel.setBounds(10, 10, Configure.weight_origin - 20, Configure.height_origin - 20);
 			getContentPane().add(panel);
 			panel.setLayout(null);
+		
 			
 			txtInfo = new JTextPane();
 			txtInfo.setFont(new Font("Arial", Font.PLAIN, 30));
 			txtInfo.setText("GESTI\u00D3N DE PEDIDOS");
 			txtInfo.setBackground(Color.LIGHT_GRAY);
 			txtInfo.setForeground(Color.RED);
-			txtInfo.setBounds(10, 72, 1040, 70);
+			txtInfo.setBounds(10, 10, 1040, 70);
 			panel.add(txtInfo);
 			
+		/**	
+		 *  Se cambia la ubicación de los botones para evitar problemas de borde de pantalla
+		 * 
 			btnColocar = new JButton(Idioma.colocar);
 			btnColocar.setBounds(10, 11, 100, 50);
 			panel.add(btnColocar);
@@ -204,10 +210,60 @@ public class Operador extends JDialog {
 			panel.add(btnOK);
 			btnOK.setForeground(new Color(218, 41, 28));
 			btnOK.setVisible(false);
+			
+		**/	
+			
 			{
+								
+				JPanel cabecera_preparados = new JPanel();
+				cabecera_preparados.setBorder(new LineBorder(Color.LIGHT_GRAY));
+				cabecera_preparados.setBounds(22, 730, 497, 46);
+				panel.add(cabecera_preparados);
+				cabecera_preparados.setLayout(null);
+				
+				JLabel lb_preparados = new JLabel(Idioma.lbl_preparados_operador);
+				lb_preparados.setBounds(10, 5, 149, 25);
+				cabecera_preparados.add(lb_preparados);
+				lb_preparados.setFont(new Font("Arial", Font.BOLD, 20));
+				lb_preparados.setForeground(new Color(218, 41, 28));
+			
+			//* Botones colocar y ok	
+				
+				btnColocar = new JButton(Idioma.colocar);
+				btnColocar.setBounds(160, 5, 85, 30);
+				cabecera_preparados.add(btnColocar);
+				
+				btnOK = new JButton("OK");
+				btnOK.setBounds(250, 5, 85, 30);
+				cabecera_preparados.add(btnOK);
+				btnOK.setForeground(new Color(218, 41, 28));
+				btnOK.setVisible(true);
+				
+				//-----------------------------
+				
+				JPanel cabecera_devueltos = new JPanel();
+				cabecera_devueltos.setBorder(new LineBorder(Color.LIGHT_GRAY));
+				cabecera_devueltos.setBounds(541, 730, 497, 46);
+				panel.add(cabecera_devueltos);
+				cabecera_devueltos.setLayout(null);		
+				
+				JLabel lb_devueltos = new JLabel(Idioma.lbl_devueltos_operador);
+				lb_devueltos.setBounds(10, 5, 142, 25);
+				cabecera_devueltos.add(lb_devueltos);
+				lb_devueltos.setFont(new Font("Arial", Font.BOLD, 20));
+				lb_devueltos.setForeground(new Color(218, 41, 28));
+				
+				
+			//* Botones abrir	
+				
+				btnAbrir = new JButton(Idioma.abrir);
+				btnAbrir.setBounds(160, 5, 85, 30);
+				cabecera_devueltos.add(btnAbrir);
+				btnAbrir.setForeground(new Color(218, 41, 28));
+				
 				cancelButton = new JButton(Idioma.txt_btn_salir_operador);
-				cancelButton.setBounds(950, 11, 100, 50);
-				panel.add(cancelButton);
+				cancelButton.setBounds(250, 5, 85, 30);
+				cabecera_devueltos.add(cancelButton);
 				cancelButton.addActionListener(new ActionListener() {
 							
 					@Override
@@ -221,28 +277,8 @@ public class Operador extends JDialog {
 						
 				});
 				
-				JPanel cabecera_preparados = new JPanel();
-				cabecera_preparados.setBorder(new LineBorder(Color.LIGHT_GRAY));
-				cabecera_preparados.setBounds(22, 183, 497, 36);
-				panel.add(cabecera_preparados);
-				cabecera_preparados.setLayout(null);
+				// --------------------------------
 				
-				JLabel lb_preparados = new JLabel(Idioma.lbl_preparados_operador);
-				lb_preparados.setBounds(10, 5, 149, 25);
-				cabecera_preparados.add(lb_preparados);
-				lb_preparados.setFont(new Font("Arial", Font.BOLD, 20));
-				lb_preparados.setForeground(new Color(218, 41, 28));
-				
-				JPanel cabecera_devueltos = new JPanel();
-				cabecera_devueltos.setBorder(new LineBorder(Color.LIGHT_GRAY));
-				cabecera_devueltos.setBounds(541, 183, 497, 36);
-				panel.add(cabecera_devueltos);
-				cabecera_devueltos.setLayout(null);
-				JLabel lb_devueltos = new JLabel(Idioma.lbl_devueltos_operador);
-				lb_devueltos.setBounds(10, 5, 142, 25);
-				cabecera_devueltos.add(lb_devueltos);
-				lb_devueltos.setFont(new Font("Arial", Font.BOLD, 20));
-				lb_devueltos.setForeground(new Color(218, 41, 28));
 				
 				JPanel panel_preparados = new JPanel();
 				panel_preparados.setBorder(new LineBorder(Color.LIGHT_GRAY));

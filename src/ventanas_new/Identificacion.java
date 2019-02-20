@@ -325,7 +325,7 @@ public class Identificacion extends JDialog  {
 		grupo1_telefono = new JTextPane();
 		grupo1_telefono.setBackground(SystemColor.control);
 		grupo1_telefono.setEditable(false);
-		grupo1_telefono.setFont(new Font("Arial", Font.PLAIN, 34));
+		grupo1_telefono.setFont(new Font("Arial", Font.PLAIN, 36));
 		grupo1_telefono.setBounds(70, 17, 63, 41);
 		panel_telefono.add(grupo1_telefono);
 		
