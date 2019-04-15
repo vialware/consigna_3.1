@@ -90,8 +90,6 @@ import logs.CreateLogSucces;
 public class Operador_2 extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	
-	public static JTextPane txtInfo;
 	private static Devueltos devuelto;
 	private static Preparados preparado;
 	private static String ARMARIO;
@@ -113,16 +111,8 @@ public class Operador_2 extends JDialog {
 	
 	//private static String numeroBultos;
 	private static int cuentaBultos = 1;
-	
-	private static JList list_devueltos;
 	private static JList<String> list_preparados;
-	
-	private static JScrollPane scrollPane_1;
 	private static JScrollPane scrollPane;
-	
-	private static JButton btnColocar;
-	private static JButton btnAbrir;
-	public static JButton btnOK;
 	private static JButton cancelButton;
 	
 	public static JLabel lb_progress;
@@ -183,15 +173,6 @@ public class Operador_2 extends JDialog {
 			panel.setBounds(10, 10, Configure.weight_origin - 20, Configure.height_origin - 20);
 			getContentPane().add(panel);
 			panel.setLayout(null);
-		
-			
-			txtInfo = new JTextPane();
-			txtInfo.setFont(new Font("Arial", Font.PLAIN, 30));
-			txtInfo.setText("GESTI\u00D3N DE PEDIDOS");
-			txtInfo.setBackground(Color.LIGHT_GRAY);
-			txtInfo.setForeground(Color.RED);
-			txtInfo.setBounds(10, 10, 1040, 70);
-			panel.add(txtInfo);
 			
 		/**	
 		 *  Se cambia la ubicación de los botones para evitar problemas de borde de pantalla
@@ -217,53 +198,19 @@ public class Operador_2 extends JDialog {
 								
 				JPanel cabecera_preparados = new JPanel();
 				cabecera_preparados.setBorder(new LineBorder(Color.LIGHT_GRAY));
-				cabecera_preparados.setBounds(22, 730, 497, 46);
+				cabecera_preparados.setBounds(20, 20, 1022, 60);
 				panel.add(cabecera_preparados);
 				cabecera_preparados.setLayout(null);
 				
 				JLabel lb_preparados = new JLabel(Idioma.lbl_preparados_operador);
-				lb_preparados.setBounds(10, 5, 149, 25);
+				lb_preparados.setBounds(10, 5, 400, 25);
 				cabecera_preparados.add(lb_preparados);
 				lb_preparados.setFont(new Font("Arial", Font.BOLD, 20));
 				lb_preparados.setForeground(new Color(218, 41, 28));
-			
-			//* Botones colocar y ok	
-				
-				btnColocar = new JButton(Idioma.colocar);
-				btnColocar.setBounds(160, 5, 85, 30);
-				cabecera_preparados.add(btnColocar);
-				
-				btnOK = new JButton("OK");
-				btnOK.setBounds(250, 5, 85, 30);
-				cabecera_preparados.add(btnOK);
-				btnOK.setForeground(new Color(218, 41, 28));
-				btnOK.setVisible(true);
-				
-				//-----------------------------
-				
-				JPanel cabecera_devueltos = new JPanel();
-				cabecera_devueltos.setBorder(new LineBorder(Color.LIGHT_GRAY));
-				cabecera_devueltos.setBounds(541, 730, 497, 46);
-				panel.add(cabecera_devueltos);
-				cabecera_devueltos.setLayout(null);		
-				
-				JLabel lb_devueltos = new JLabel(Idioma.lbl_devueltos_operador);
-				lb_devueltos.setBounds(10, 5, 142, 25);
-				cabecera_devueltos.add(lb_devueltos);
-				lb_devueltos.setFont(new Font("Arial", Font.BOLD, 20));
-				lb_devueltos.setForeground(new Color(218, 41, 28));
-				
-				
-			//* Botones abrir	
-				
-				btnAbrir = new JButton(Idioma.abrir);
-				btnAbrir.setBounds(160, 5, 85, 30);
-				cabecera_devueltos.add(btnAbrir);
-				btnAbrir.setForeground(new Color(218, 41, 28));
 				
 				cancelButton = new JButton(Idioma.txt_btn_salir_operador);
-				cancelButton.setBounds(250, 5, 85, 30);
-				cabecera_devueltos.add(cancelButton);
+				cancelButton.setBounds(900, 5, 85, 30);
+				cabecera_preparados.add(cancelButton);
 				cancelButton.addActionListener(new ActionListener() {
 							
 					@Override
@@ -282,7 +229,7 @@ public class Operador_2 extends JDialog {
 				
 				JPanel panel_preparados = new JPanel();
 				panel_preparados.setBorder(new LineBorder(Color.LIGHT_GRAY));
-				panel_preparados.setBounds(22, 230, 497, 603);
+				panel_preparados.setBounds(20, 100, 1022, 700);
 				panel.add(panel_preparados);
 				
 	
@@ -294,7 +241,7 @@ public class Operador_2 extends JDialog {
 				panel_preparados.setLayout(null);
 				
 				scrollPane = new JScrollPane();
-				scrollPane.setBounds(10, 11, 477, 581);
+				scrollPane.setBounds(10, 10, 1003, 670);
 				panel_preparados.add(scrollPane);
 				
 				list_preparados = new JList();
@@ -324,74 +271,28 @@ public class Operador_2 extends JDialog {
 ///						        	JOptionPane.showMessageDialog(null, list_preparados.getSelectedValue());
 						        	preparado = gestor_Preparados.getPreparado().get(list_preparados.getSelectedIndex());
 						        	ARMARIO = preparado.getNumero_armario();
-						        	txtInfo.setText("PUERTA SELECCIONADA: " + ARMARIO);
+						        	int choice = JOptionPane.showOptionDialog(null,"COLOCAR EL BULTO SELECCIONADO","PUERTA SELECCIONADA: " + ARMARIO,JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE,null, null, null);
+
+						        		  // interpret the user's choice
+						        		  if (choice == JOptionPane.YES_OPTION)
+						        		  {
+						        			  colocar_manual();
+						        		  }
+						        		  
+						        		  if (choice == JOptionPane.QUESTION_MESSAGE)
+						        		  {
+						        			  
+						        		  }
+//						        	txtInfo.setText("PUERTA SELECCIONADA: " + ARMARIO);
 						        }
 						    }
 						
 					}
 				});
-				
-
-/*
- * 
- * 			--------------------------------------------------------------------------------------------------
- * 		
- */
-				
-				
-				JPanel panel_devueltos = new JPanel();
-				panel_devueltos.setBorder(new LineBorder(Color.LIGHT_GRAY));
-				panel_devueltos.setBounds(541, 230, 497, 603);
-				panel.add(panel_devueltos);
-				panel_devueltos.setLayout(null);
-				
-				
-/*
- * 
- * 			-----------------------------------------------------------------
- * 
- */				
-								
-				scrollPane_1 = new JScrollPane();
-				scrollPane_1.setBounds(10, 11, 477, 581);
-				panel_devueltos.add(scrollPane_1);
-				
-				list_devueltos = new JList();
-				list_devueltos.setForeground(Color.GRAY);
-				list_devueltos.setFont(new Font("Arial", Font.BOLD, 20));
-			
-				scrollPane_1.setViewportView(list_devueltos);
-					
-				list_devueltos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-				list_devueltos.setBackground(Color.WHITE);
-				list_devueltos.setModel(modelList_devueltos());
 				
 				lb_progress = new JLabel("");
 				lb_progress.setBounds(376, 29, 46, 14);
 				panel.add(lb_progress);
-				
-				list_devueltos.addListSelectionListener(new ListSelectionListener() {
-					
-					@Override
-					public void valueChanged(ListSelectionEvent e) {
-						// TODO Auto-generated method stub
-						
-						  if (e.getValueIsAdjusting() == false) {
-
-						        if (list_devueltos.getSelectedIndex() == -1) {
-						        
-						            JOptionPane.showMessageDialog(null, "no");
-
-						        } else {
-
-						        	devuelto = gestor_Devueltos.getDevuelto().get(list_devueltos.getSelectedIndex());
-						        	ARMARIO = devuelto.getArmario();
-						        	txtInfo.setText(Idioma.txt_info_puertaSeleccionada_operador + ARMARIO);
-						        }
-						    }
-						
-					}
-				});
 				
 /*
  * 
@@ -400,61 +301,6 @@ public class Operador_2 extends JDialog {
  */				
 			
 			}
-		
-			btnOK.addActionListener(new ActionListener() {
-				
-				@Override
-				public void actionPerformed(ActionEvent arg0) {
-					// TODO Auto-generated method stub
-					
-					String compArmario = null;
-					try {
-						compArmario = new compruebArmario().consultaArmario(preparado.getNumero_armario());
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
-					}
-				
-					if(preparado.getNumero_armario().equals(null) || ARMARIO.equals(" ")){	
-				
-						JOptionPane.showMessageDialog(null, Idioma.aviso_ningun_bulto_seleccionado_operador);
-						
-						
-					}else {
-						
-						if(compArmario.equals("existe")){
-							
-							JOptionPane.showMessageDialog(null, Idioma.aviso_bulto_preparado_operador);
-					
-						}else{
-
-							ok_progress();
-					
-						}
-					}
-				}
-			});
-			btnAbrir.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent arg0) {
-					
-				try {
-					abrir(ARMARIO);
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-	
-				}
-			});
-			btnColocar.addActionListener(new ActionListener() {
-				
-				@Override
-				public void actionPerformed(ActionEvent arg0) {
-				
-					colocar_manual();
-					
-				}
-			});	
 
 		}	
 		
@@ -519,11 +365,32 @@ public class Operador_2 extends JDialog {
 
 				
 				puertas.add(armario);
-				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
+//				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
 				
 				ARMARIO = armario;
 				
 				new CreateLogSucces("OPEN" + armario, "TRANSPORTISTA");
+				
+			/**
+			 * No funciona correctamente
+			 */
+				
+				for (int i=0; i<900; i++){
+
+					consultaEstado();
+					
+					if (ProtocolImpl.estado_puerta.equals("CERRADA")){	
+						
+						ok();
+						
+					}
+				
+					try {
+						Thread.sleep(1000);    
+					} catch(InterruptedException ex) {
+						Thread.currentThread().interrupt();
+					}
+				}
 		
 			}else {
 
@@ -573,7 +440,7 @@ public class Operador_2 extends JDialog {
 
 				
 				puertas.add(armario);
-				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
+//				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
 				
 				ARMARIO = armario;
 				
@@ -627,7 +494,7 @@ public class Operador_2 extends JDialog {
 
 				
 				puertas.add(armario);
-				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
+//				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
 				
 				ARMARIO = armario;
 				
@@ -681,7 +548,7 @@ public class Operador_2 extends JDialog {
 
 				
 				puertas.add(armario);
-				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
+//				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
 				
 				ARMARIO = armario;
 				
@@ -694,75 +561,6 @@ public class Operador_2 extends JDialog {
 			}
 		
 		}
-		
-		/**
-		
-		if (port.equals(PORT_5)){
-			
-			if (ProtocolImpl.estado_puerta.equals("CERRADA")){		
-				
-				new RS2325().connect(PORT_5);		
-				CommPortSender5.send(new ProtocolImpl().getMessage("close" + numero + "\r"));	
-				
-				try {
-				    Thread.sleep(1000);               
-				} catch(InterruptedException ex) {
-				    Thread.currentThread().interrupt();
-				}
-			
-				new RS2325().connect(PORT_5);
-				
-				CommPortSender5.send(new ProtocolImpl5().getMessage("open" + numero + "\r"));
-
-				
-				puertas.add(armario);
-				txtInfo.setText(Idioma.aviso_pulse_ok_operador);
-				
-				ARMARIO = armario;
-		
-				new CreateLogSucces("OPEN" + armario, "TRANSPORTISTA");
-				
-			}else {
-
-				JOptionPane.showMessageDialog(null, Idioma.aviso_cierre_puerta_operador);
-				
-			}
-			
-		}
-		
-		if (port.equals(PORT_6)){
-			
-			if (ProtocolImpl.estado_puerta.equals("CERRADA")){		
-				
-				new RS2326().connect(PORT_6);		
-				CommPortSender6.send(new ProtocolImpl().getMessage("close" + numero + "\r"));	
-				
-				try {
-				    Thread.sleep(1000);               
-				} catch(InterruptedException ex) {
-				    Thread.currentThread().interrupt();
-				}
-			
-				new RS2326().connect(PORT_6);
-				
-				CommPortSender6.send(new ProtocolImpl().getMessage("open" + numero + "\r"));
-
-				
-				puertas.add(armario);
-				txtInfo.setText(Idioma.aviso_pulse_ok_operador);	
-			
-				ARMARIO = armario;
-		
-				new CreateLogSucces("OPEN" + armario, "TRANSPORTISTA");
-				
-			}else {
-
-				JOptionPane.showMessageDialog(null, Idioma.aviso_cierre_puerta_operador);
-				
-			}
-		}
-		
-		**/
 
 	}
 	
@@ -797,7 +595,7 @@ public class Operador_2 extends JDialog {
 				// Se pone antes la confirmación del siguiente execute porque no ocurre siempre y borra el registro
 				
 					list_preparados.setModel(modelList_preparados());
-					txtInfo.setText(" ");
+//					txtInfo.setText(" ");
 								
 				// -------------------------------------------------------------------------------------------------
 
@@ -812,7 +610,7 @@ public class Operador_2 extends JDialog {
 			
 		}else{
 			
-			txtInfo.setText(Idioma.aviso_cierre_puerta_operador);		
+//			txtInfo.setText(Idioma.aviso_cierre_puerta_operador);		
 		}
 		
 		
@@ -901,7 +699,7 @@ public class Operador_2 extends JDialog {
 	
 	public static void colocar_manual(){
 		
-		btnOK.setVisible(false);
+	//	btnOK.setVisible(false);
 		preparado = gestor_Preparados.getPreparado().get(list_preparados.getSelectedIndex());
 		
 		final JDialog dlgProgress = new JDialog(null, null, null);
@@ -914,7 +712,7 @@ public class Operador_2 extends JDialog {
 		dlgProgress.setSize(300, 30);
 		dlgProgress.setLocationRelativeTo(Operador.lb_progress);
 		dlgProgress.setModal(true);
-		txtInfo.setText(Idioma.aviso_preparando_operador);
+//		txtInfo.setText(Idioma.aviso_preparando_operador);
 		
 		SwingWorker<Void, Void> sw = new SwingWorker<Void, Void>() {
 		 @Override
@@ -929,8 +727,8 @@ public class Operador_2 extends JDialog {
 		 protected void done() {
 			
 			 dlgProgress.dispose();
-			 txtInfo.setText(Idioma.aviso_finalizado_operador);
-			 btnOK.setVisible(true);
+//			 txtInfo.setText(Idioma.aviso_finalizado_operador);
+//			 btnOK.setVisible(true);
 		 }
 		};
 		sw.execute(); // this will start the processing on a separate thread
@@ -1006,7 +804,7 @@ public class Operador_2 extends JDialog {
 	
 	public static void ok_progress(){
 	
-		btnOK.setVisible(false);
+//		btnOK.setVisible(false);
 		final JDialog dlgProgress = new JDialog(null, null, null);
 
 		JProgressBar pbProgress = new JProgressBar(0, 100);
@@ -1017,7 +815,7 @@ public class Operador_2 extends JDialog {
 		dlgProgress.setSize(300, 30);
 		dlgProgress.setLocationRelativeTo(Operador.lb_progress);
 		dlgProgress.setModal(true);
-		txtInfo.setText(Idioma.aviso_preparando_operador);
+//		txtInfo.setText(Idioma.aviso_preparando_operador);
 		
 		SwingWorker<Void, Void> sw = new SwingWorker<Void, Void>() {
 		 @Override
@@ -1038,8 +836,8 @@ public class Operador_2 extends JDialog {
 		 protected void done() {
 			
 			 dlgProgress.dispose();
-			 txtInfo.setText(Idioma.aviso_finalizado_operador);		 
-			 btnOK.setVisible(true);
+//			 txtInfo.setText(Idioma.aviso_finalizado_operador);		 
+//			 btnOK.setVisible(true);
 		
 		 }
 		};
@@ -1050,8 +848,6 @@ public class Operador_2 extends JDialog {
 	
 	
 	
-	// Metodo que crea el objeto preparados y rescata el armario del donde está lo que se lee
-	
 	public static void colocar() throws SQLException{
 					
 		Operador.btnOK.setVisible(false);
@@ -1060,7 +856,7 @@ public class Operador_2 extends JDialog {
 		JProgressBar pbProgress = new JProgressBar(0, 100);
 		pbProgress.setIndeterminate(true);
 		dlgProgress.setUndecorated(true);
-		dlgProgress.add(BorderLayout.CENTER, pbProgress);
+		dlgProgress.getContentPane().add(BorderLayout.CENTER, pbProgress);
 		dlgProgress.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE); // prevent the user from closing the dialog
 		dlgProgress.setSize(300, 30);
 		dlgProgress.setLocationRelativeTo(Operador.lb_progress);
@@ -1101,29 +897,9 @@ public class Operador_2 extends JDialog {
 		dlgProgress.setVisible(true); 
 		
 	}
-		
-	
-	
-	// Envía el POST indicando que ya está el pedido pendiente de recoger
-	
+			
 	public static void sendPost(String numPedido, String estado, String fecha) throws IOException{
-      
-	/**
-		//Envío directo
-			
-			String[] params_2 = new String [5];
-			
-			params_2 [0] = Configure.serverPost_notify_ECOM;//"www.alcampo.es";
-			params_2 [1] = numPedido;
-			params_2 [2] = estado;
-			params_2 [3] = fecha;
-			params_2 [4] =  "";
-			
-			utilities.updateConsigmentStatus.main(params_2);		
-		
-			
-	**/			
-	
+  	
 		// Envío a nuestro servidor	
 			
 		String respuesta = "";
@@ -1155,11 +931,6 @@ public class Operador_2 extends JDialog {
         HttpUtility.disconnect();	
         		
 	}
-
-	
-	
-	// Envía el POST para que actualice la aplicación del SED
-	
 
 	public static String sendPostSED() throws IOException{
 		
@@ -1195,13 +966,7 @@ public class Operador_2 extends JDialog {
         return respuesta;
 		
 	}
-	
-	
-	// NUEVA VERSIÓN DE FIREBASE
-	// Envia el POSt para ejecutar el SMS
-	
-	
-	
+		
 	public static String sendPostSMS_SERVER() throws IOException{
 		
         // Sending POST request
@@ -1239,11 +1004,7 @@ public class Operador_2 extends JDialog {
         return respuesta;
 		
 	}
-	
-	
-	
-	// Genera un PIN aleatorio
-	
+		
 	public static String generatePIN() {
 	    
 		int randomPIN = (int)(Math.random()*9000)+1000;
@@ -1251,9 +1012,7 @@ public class Operador_2 extends JDialog {
 		return String.valueOf(randomPIN);
 	    
 	}
-	
-	
-	
+		
 	// HORA ACTUAL
 	
 	public static String getDate(){
@@ -1264,6 +1023,7 @@ public class Operador_2 extends JDialog {
 		return dateFormat.format(cal.getTime()).toString();
 		
 	}
+	
 	
 	
 	
@@ -1278,8 +1038,8 @@ public class Operador_2 extends JDialog {
 		
 		for(int i = 0; i< pre.size(); i++){
 			
-		//	pre_list[i]=pre.get(i).toString();
-			pre_list[i]=pre.get(i).getId_pedido().toString();
+			pre_list[i]=pre.get(i).toString();
+		//	pre_list[i]=pre.get(i).getId_pedido().toString();
 			
 			
 		}
@@ -1294,31 +1054,7 @@ public class Operador_2 extends JDialog {
 		return model;
 		
 	}
-	
-	private static DefaultListModel modelList_devueltos(){
-			
-		gestor_Devueltos = new Gestor_Devueltos();
-		ArrayList<Devueltos> dev = new ArrayList<Devueltos>();
-		dev = gestor_Devueltos.getDevuelto();
-		String[] dev_list = new String[dev.size()];
 		
-		for(int i = 0; i< dev.size(); i++){
-			
-			dev_list[i]=dev.get(i).toString();
-			
-		}
-		
-		DefaultListModel<String> model = new DefaultListModel<>();
-		 
-		for(int i = 0; i< dev.size(); i++){
-			
-			model.addElement(dev_list[i]);			
-		}
-		 
-		return model;
-		
-	}
-
 	
 	
 	public static void abriendo(final String armario){
@@ -1340,6 +1076,7 @@ public class Operador_2 extends JDialog {
 			sw.execute(); 
 	}
 			
+	
 	public static void tiltText(){
 		
 		SwingWorker<Void, Void> sw = new SwingWorker<Void, Void>() {
@@ -1348,13 +1085,13 @@ public class Operador_2 extends JDialog {
 
 				 for (int Ii = 0; Ii < 5; Ii++){
 					 
-					 txtInfo.setForeground(Color.white);
+//					 txtInfo.setForeground(Color.white);
 					 try {
 						    Thread.sleep(500);                 
 						} catch(InterruptedException ex) {
 						    Thread.currentThread().interrupt();
 						}
-					 txtInfo.setForeground(Color.red);
+//					 txtInfo.setForeground(Color.red);
 					 try {
 						    Thread.sleep(500);                 
 						} catch(InterruptedException ex) {
@@ -1368,15 +1105,14 @@ public class Operador_2 extends JDialog {
 			 @Override
 			 protected void done() {
 				 
-				 txtInfo.setText(Idioma.aviso_guarde_en_armario_operador + ARMARIO);
+//				 txtInfo.setText(Idioma.aviso_guarde_en_armario_operador + ARMARIO);
 			
 			 }
 			};
 			sw.execute();
-			txtInfo.setText(Idioma.aviso_abriendo_puerta_operador);	
+//			txtInfo.setText(Idioma.aviso_abriendo_puerta_operador);	
 	}
 
-	
 	
 	// EXIT
 	
@@ -1395,7 +1131,7 @@ public class Operador_2 extends JDialog {
 		dlgProgress.setSize(300, 30);
 		dlgProgress.setLocationRelativeTo(Operador.lb_progress);
 		dlgProgress.setModal(true);
-		txtInfo.setText("Saliendo...");
+//		txtInfo.setText("Saliendo...");
 		
 		SwingWorker<Void, Void> sw = new SwingWorker<Void, Void>() {
 			 @Override
@@ -1445,7 +1181,7 @@ public class Operador_2 extends JDialog {
 			sw.execute();
 			dlgProgress.setVisible(true);
 	}
-	
+		
 	
 	public void reboot() throws URISyntaxException, IOException{
 		
