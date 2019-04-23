@@ -743,7 +743,7 @@ public class Identificacion extends JDialog  {
 				    	
 				    	try {
 			    			
-			    			Operador_2 op = new Operador_2();
+			    			Operador op = new Operador();
 					 //   	op.setLocation(0,Configure.weigth_pixels - Configure.height_origin);
 			    			op.setLocation(Configure.screen_position_weight,Configure.screen_position_height);
 					    	op.setVisible(true);
