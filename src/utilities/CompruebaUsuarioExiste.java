@@ -11,6 +11,7 @@ import configure.Configure;
 public class CompruebaUsuarioExiste {
 	
 	
+@SuppressWarnings("unused")
 private String cod_cliente;
 	
 	public CompruebaUsuarioExiste(){

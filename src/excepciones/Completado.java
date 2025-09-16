@@ -30,13 +30,11 @@ public class Completado extends JDialog {
 		
 			setUndecorated(true);
 			BufferedImage cursorImg = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-			Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(
-					cursorImg, new Point(0, 0), "blank cursor");	
+			Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(cursorImg, new Point(0, 0), "blank cursor");	
 			setCursor(blankCursor);
 		
 			getContentPane().setBackground(Color.WHITE);
-		//	setBounds(0,Configure.weigth_pixels - Configure.height_origin,Configure.weight_origin, Configure.height_origin);
-			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weight_origin, Configure.height_origin);
+			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weigth_aplicacion, Configure.height_aplicacion);
 			getContentPane().setLayout(new BorderLayout());
 			contentPanel.setBackground(Color.WHITE);
 			getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -45,7 +43,7 @@ public class Completado extends JDialog {
 		
 			JLabel lblNewLabel_2 = new JLabel("");
 			lblNewLabel_2.setIcon(new ImageIcon(Idioma.completado));
-			lblNewLabel_2.setBounds(0, 0, Configure.weight_origin, Configure.height_origin);
+			lblNewLabel_2.setBounds(0, 0, Configure.weigth_aplicacion, Configure.height_aplicacion);
 			contentPanel.add(lblNewLabel_2);
 			
 	

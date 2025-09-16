@@ -5,13 +5,11 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-
-import javax.swing.JOptionPane;
-
 import configure.Configure;
 
 public class CompruebaPreparadoExiste {
 	
+	@SuppressWarnings("unused")
 	private String cod_pedido;
 	
 	public CompruebaPreparadoExiste(){

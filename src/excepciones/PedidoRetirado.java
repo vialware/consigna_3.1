@@ -37,8 +37,7 @@ public class PedidoRetirado extends JDialog {
 			setCursor(blankCursor);
 		
 			getContentPane().setBackground(Color.WHITE);
-		//	setBounds(0,Configure.weigth_pixels - Configure.height_origin,Configure.weight_origin, Configure.height_origin);
-			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weight_origin, Configure.height_origin);
+			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weigth_aplicacion, Configure.height_aplicacion);
 			getContentPane().setLayout(new BorderLayout());
 			contentPanel.setBackground(Color.WHITE);
 			contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));

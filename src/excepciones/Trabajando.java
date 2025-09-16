@@ -7,20 +7,16 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.SwingWorker;
-
 import java.awt.image.BufferedImage;
-
 import javax.swing.ImageIcon;
-
-import ventanas_new.Principal;
 import configure.Configure;
+import configure.Hardware;
 import configure.Idioma;
-import excepciones.Ayuda.counter;
+import utilities.Http;
 
 public class Trabajando extends JDialog {
 
@@ -34,22 +30,18 @@ public class Trabajando extends JDialog {
 	
 		public Trabajando() {
 			
-			//----------------
+			
+			//Arrancando la pantalla
 			
 			co = new counter();
 			co.execute();
-			
-			//----------------
-			
+						
 			setUndecorated(true);
 			BufferedImage cursorImg = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-			Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(
-					cursorImg, new Point(0, 0), "blank cursor");	
-			setCursor(blankCursor);
-		
+			Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(cursorImg, new Point(0, 0), "blank cursor");	
+			setCursor(blankCursor);		
 			getContentPane().setBackground(Color.WHITE);
-		//	setBounds(0,Configure.weigth_pixels - Configure.height_origin,Configure.weight_origin, Configure.height_origin);
-			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weight_origin, Configure.height_origin);
+			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weigth_aplicacion, Configure.height_aplicacion);
 			getContentPane().setLayout(new BorderLayout());
 			contentPanel.setBackground(Color.WHITE);
 			getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -58,11 +50,11 @@ public class Trabajando extends JDialog {
 		
 			JLabel lblNewLabel_2 = new JLabel("");
 			lblNewLabel_2.setIcon(new ImageIcon((Idioma.trabajando)));
-			lblNewLabel_2.setBounds(0, 0, Configure.weight_origin, Configure.height_origin);
+			lblNewLabel_2.setBounds(0, 0, Configure.weigth_aplicacion, Configure.height_aplicacion);
 			contentPanel.add(lblNewLabel_2);
 			
 			JPanel panel_help = new JPanel();
-			panel_help.setBounds(0, 781, 101, 83);
+			panel_help.setBounds(835, 1743, 170, 177);
 			contentPanel.add(panel_help);
 			panel_help.setLayout(null);
 			
@@ -105,6 +97,13 @@ public class Trabajando extends JDialog {
 				}	
 			});
 			
+			//Reinici0 de Router
+			
+		//	Http con = new Http();
+		//	con.enviar(Hardware.reles_direction + "DOA2=20" );
+			
+			//----------------
+			
 	}
 		
 	// COUNTER
@@ -113,7 +112,7 @@ public class Trabajando extends JDialog {
 			
 			@Override
 			 protected Void doInBackground() throws Exception {
-				
+								
 				for (count = 0 ; count < Configure.counter_ayuda; count++){
 					 
 					 try {
@@ -139,10 +138,7 @@ public class Trabajando extends JDialog {
 		public void closeWindow(){
 			
 			co.cancel(true);
-			
-			Principal.co = new Principal.counter();
-			Principal.co.execute();
-			
+				
 			Trabajando.this.dispose();
 			
 		}

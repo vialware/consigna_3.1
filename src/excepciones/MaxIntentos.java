@@ -7,20 +7,14 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.SwingWorker;
-
 import javax.swing.JLabel;
-
 import java.awt.image.BufferedImage;
-
 import javax.swing.ImageIcon;
-
 import configure.Configure;
 import configure.Idioma;
-import ventanas_new.Principal;
 
 
 public class MaxIntentos extends JDialog {
@@ -30,6 +24,7 @@ public class MaxIntentos extends JDialog {
 	 */
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
+	@SuppressWarnings("unused")
 	private static MaxIntentos dialog;
 	private static counter ct;
 
@@ -50,8 +45,7 @@ public class MaxIntentos extends JDialog {
 			setCursor(blankCursor);
 		
 			getContentPane().setBackground(Color.WHITE);
-	//		setBounds(0,Configure.weigth_pixels - Configure.height_origin,Configure.weight_origin, Configure.height_origin);
-			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weight_origin, Configure.height_origin);
+			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weigth_aplicacion, Configure.height_aplicacion);
 			getContentPane().setLayout(new BorderLayout());
 			contentPanel.setBackground(Color.WHITE);
 			getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -60,7 +54,7 @@ public class MaxIntentos extends JDialog {
 		
 			JLabel lblNewLabel_2 = new JLabel("");
 			lblNewLabel_2.setIcon(new ImageIcon(Idioma.max_intentos));
-			lblNewLabel_2.setBounds(0,0,Configure.weight_origin, Configure.height_origin);
+			lblNewLabel_2.setBounds(0,0,Configure.weigth_aplicacion, Configure.height_aplicacion);
 			contentPanel.add(lblNewLabel_2);
 			
 			JPanel panel_exit = new JPanel();

@@ -34,23 +34,17 @@ public class Idioma {
 	 * DISEÑOS
 	 * 
 	 */
+	
 	public static String completado = "";
 	public static String ayuda = "";
 	public static String panel_bienvenida = "";
 	public static String identificacion= "";
 	public static String identificacion_dev = "";
-	public static String key_borrar = "";
 	public static String label_CodigoApertura = "";
 	public static String label_CodigoApertura_dark = "";
-	public static String key_validar_dark = "";
-	public static String key_validar = "";
-	public static String paso1_light = "";
-	public static String paso1_dark = "";
-	public static String paso2_light = "";
-	public static String paso2_dark = "";
-	public static String paso2_light_ok = "";
-	public static String paso3_dark = "";
-	public static String paso3_light = "";
+	public static String paso1 = "";
+	public static String paso2 = "";
+	public static String paso3 = "";
 	public static String key_comenzar = "";
 	public static String fondo_general = "";
 	public static String pendiente_dark = "";
@@ -61,5 +55,6 @@ public class Idioma {
 	public static String flag = "";
 	public static String trabajando = "";
 	public static String max_intentos = "";
+	public static String virtual = "";
 	
 }

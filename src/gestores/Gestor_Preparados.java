@@ -12,10 +12,12 @@ import javax.swing.JComboBox;
 import configure.Configure;
 import objetos.Preparados;
 
+@SuppressWarnings({ "rawtypes", "serial" })
 public class Gestor_Preparados extends JComboBox {
 
 	private ArrayList<Preparados> preparadoList;
 
+		@SuppressWarnings("unchecked")
 		public Gestor_Preparados( ) {
 			super();
 			// TODO Auto-generated constructor stub

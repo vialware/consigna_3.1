@@ -12,12 +12,19 @@ import javax.swing.JComboBox;
 import configure.Configure;
 import objetos.Pendientes;
 
+@SuppressWarnings("rawtypes")
 public class Gestor_Pendientes extends JComboBox {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	private ArrayList<Pendientes> pendienteList;
 	
 	private Pendientes pendiente;
 	
+		@SuppressWarnings("unchecked")
 		public Gestor_Pendientes( ) {
 			super();
 			// TODO Auto-generated constructor stub

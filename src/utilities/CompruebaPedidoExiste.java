@@ -10,6 +10,7 @@ import configure.Configure;
 
 public class CompruebaPedidoExiste {
 	
+@SuppressWarnings("unused")
 private String cod_pedido;
 	
 	public CompruebaPedidoExiste(){

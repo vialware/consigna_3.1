@@ -7,22 +7,16 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import javax.swing.JDialog;
 import javax.swing.JPanel;
-
 import configure.Configure;
 import configure.Idioma;
+import ventanas.Principal_64_bits;
 
 import javax.swing.JLabel;
-
 import java.awt.image.BufferedImage;
-
 import javax.swing.SwingWorker;
 import javax.swing.ImageIcon;
-
-import ventanas_new.Identificacion;
-import ventanas_new.Principal;
 
 public class Ayuda extends JDialog {
 
@@ -55,13 +49,10 @@ public class Ayuda extends JDialog {
 			
 			setUndecorated(true);
 			BufferedImage cursorImg = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-			Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(
-					cursorImg, new Point(0, 0), "blank cursor");	
+			Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(cursorImg, new Point(0, 0), "blank cursor");	
 			setCursor(blankCursor);
-		
 			getContentPane().setBackground(Color.WHITE);
-		//	setBounds(0,Configure.weigth_pixels - Configure.height_origin,Configure.weight_origin, Configure.height_origin);
-			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weight_origin, Configure.height_origin);
+			setBounds(Configure.screen_position_weight,Configure.screen_position_height,Configure.weigth_aplicacion, Configure.height_aplicacion);
 			getContentPane().setLayout(new BorderLayout());
 			contentPanel.setBackground(Color.WHITE);
 			getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -70,7 +61,7 @@ public class Ayuda extends JDialog {
 		
 			JLabel lblNewLabel_2 = new JLabel("");
 			lblNewLabel_2.setIcon(new ImageIcon(Idioma.ayuda));
-			lblNewLabel_2.setBounds(0, 0, Configure.weight_origin, Configure.height_origin);
+			lblNewLabel_2.setBounds(0, 0, Configure.weigth_aplicacion, Configure.height_aplicacion);
 			contentPanel.add(lblNewLabel_2);
 			
 			JPanel panel_help = new JPanel();
@@ -92,7 +83,7 @@ public class Ayuda extends JDialog {
 			panel_help.add(label_help);
 			
 			JPanel panel_exit = new JPanel();
-			panel_exit.setBounds(1156, 926, 123, 98);
+			panel_exit.setBounds(345, 1623, 397, 84);
 			contentPanel.add(panel_exit);
 			panel_exit.setLayout(null);
 			
@@ -143,11 +134,7 @@ public class Ayuda extends JDialog {
 		
 		public void closeWindow(){
 			
-			co.cancel(true);
-			
-			Principal.co = new Principal.counter();
-			Principal.co.execute();
-			
+			co.cancel(true);					
 			Ayuda.this.dispose();
 			
 		}

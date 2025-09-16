@@ -36,9 +36,10 @@ public class LanguageCharger {
 	
 	public void getFromConfigure(String idioma){
 				
+		@SuppressWarnings("unused")
 		ClassLoader charger = getClass().getClassLoader();
 		System.out.println("Procediendo a cargar ruta ... \n");
-		String ruta = "/Program Files/consigna_3.0/idiomas/"+idioma+".xml";
+		String ruta = "C:/Program Files/consigna_3.1/idiomas/"+idioma+".xml";
 		System.out.println(ruta);
 	
 		try {
@@ -94,8 +95,7 @@ public class LanguageCharger {
 					Idioma.colocar = eElement.getElementsByTagName("colocar").item(0).getTextContent();
 					Idioma.abrir = eElement.getElementsByTagName("abrir").item(0).getTextContent();
 					Idioma.tu_pedido = eElement.getElementsByTagName("tu_pedido").item(0).getTextContent();
-					
-					
+									
 					/*
 					 * 
 					 * CARGA DE DISEÑOS:
@@ -107,21 +107,17 @@ public class LanguageCharger {
 					Idioma.completado = eElement.getElementsByTagName("completado").item(0).getTextContent();
 					Idioma.ayuda = eElement.getElementsByTagName("ayuda").item(0).getTextContent();
 					Idioma.panel_bienvenida = eElement.getElementsByTagName("panel_bienvenida").item(0).getTextContent();
-					Idioma.key_borrar = eElement.getElementsByTagName("key_borrar").item(0).getTextContent();
+		//			Idioma.key_borrar = eElement.getElementsByTagName("key_borrar").item(0).getTextContent();
 					Idioma.label_CodigoApertura = eElement.getElementsByTagName("label_CodigoApertura").item(0).getTextContent();
 					Idioma.label_CodigoApertura_dark = eElement.getElementsByTagName("label_CodigoApertura_dark").item(0).getTextContent();
-					Idioma.key_validar_dark = eElement.getElementsByTagName("key_validar_dark").item(0).getTextContent();
-					Idioma.key_validar = eElement.getElementsByTagName("key_validar").item(0).getTextContent();
+		//			Idioma.key_validar_dark = eElement.getElementsByTagName("key_validar_dark").item(0).getTextContent();
+		//			Idioma.key_validar = eElement.getElementsByTagName("key_validar").item(0).getTextContent();
 					Idioma.espere = eElement.getElementsByTagName("espere").item(0).getTextContent();
 					Idioma.pin_incorrecto = eElement.getElementsByTagName("pin_incorrecto").item(0).getTextContent();
 					Idioma.intente_de_nuevo = eElement.getElementsByTagName("intente_de_nuevo").item(0).getTextContent();
-					Idioma.paso1_light = eElement.getElementsByTagName("paso1_light").item(0).getTextContent();
-					Idioma.paso1_dark = eElement.getElementsByTagName("paso1_dark").item(0).getTextContent();
-					Idioma.paso2_light = eElement.getElementsByTagName("paso2_light").item(0).getTextContent();
-					Idioma.paso2_dark = eElement.getElementsByTagName("paso2_dark").item(0).getTextContent();
-					Idioma.paso2_light_ok = eElement.getElementsByTagName("paso2_light_ok").item(0).getTextContent();
-					Idioma.paso3_dark = eElement.getElementsByTagName("paso3_dark").item(0).getTextContent();
-					Idioma.paso3_light = eElement.getElementsByTagName("paso3_light").item(0).getTextContent();
+					Idioma.paso1 = eElement.getElementsByTagName("paso1").item(0).getTextContent();
+					Idioma.paso2 = eElement.getElementsByTagName("paso2").item(0).getTextContent();
+					Idioma.paso3 = eElement.getElementsByTagName("paso3").item(0).getTextContent();
 					Idioma.key_comenzar = eElement.getElementsByTagName("key_comenzar").item(0).getTextContent();
 					Idioma.fondo_general = eElement.getElementsByTagName("fondo_general").item(0).getTextContent();
 					Idioma.pendiente_dark = eElement.getElementsByTagName("pendiente_dark").item(0).getTextContent();
@@ -132,6 +128,7 @@ public class LanguageCharger {
 					Idioma.flag = eElement.getElementsByTagName("flag").item(0).getTextContent();
 					Idioma.trabajando = eElement.getElementsByTagName("trabajando").item(0).getTextContent();
 					Idioma.max_intentos = eElement.getElementsByTagName("max_intentos").item(0).getTextContent();
+					Idioma.virtual = eElement.getElementsByTagName("virtual").item(0).getTextContent();
 					
 				}	
 				

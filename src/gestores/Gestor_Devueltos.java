@@ -12,10 +12,16 @@ import javax.swing.JComboBox;
 import configure.Configure;
 import objetos.Devueltos;
 
+@SuppressWarnings("rawtypes")
 public class Gestor_Devueltos extends JComboBox {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private ArrayList<Devueltos> devueltoList;
 
+	@SuppressWarnings("unchecked")
 	public Gestor_Devueltos( ) {
 		super();
 		// TODO Auto-generated constructor stub

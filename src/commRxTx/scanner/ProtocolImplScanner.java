@@ -2,7 +2,7 @@ package commRxTx.scanner;
 
 import java.sql.SQLException;
 import configure.Configure;
-import ventanas_new.Operador;
+import ventanas.Operador;
 
 public class ProtocolImplScanner implements ProtocolScanner {  
    

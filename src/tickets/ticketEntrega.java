@@ -108,6 +108,7 @@ public class ticketEntrega extends JDialog{
 			lblMiCuenta.setFont(new Font("Arial", Font.PLAIN, 14));
 			lblMiCuenta.setBounds(160, 385, 90, 26);
 			contentPanel.add(lblMiCuenta);
+			@SuppressWarnings("unused")
 			ImageIcon icon = new ImageIcon(bufferedImage);            
             setSize(410,552);
 	

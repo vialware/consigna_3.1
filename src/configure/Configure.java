@@ -8,7 +8,7 @@ public class Configure extends JFrame{
 	private static final long serialVersionUID = 1L;
 	
 	/*
-	 * PARÁMETROS GENERALES
+	 * PARï¿½METROS GENERALES
 	 */
 	
 	public static String estacion="";
@@ -36,6 +36,10 @@ public class Configure extends JFrame{
 	public static String USER_DATABASE_LOGS = "";
 	public static String PASS_DATABASE_LOGS = "";
 	public static String reinicio = "";
+	public static String consigna = "";
+	public static String serverPost_writestate_SMS_Server_virtual = "";
+	public static String texto_devolucion = "";
+	
 	
 	/*
 	 * Idioma cargado por defecto/castellano por defecto
@@ -46,11 +50,11 @@ public class Configure extends JFrame{
 	
 	
 	/*
-	 * 		ESTO SE AÑADE NUEVO:
+	 * 		ESTO SE Aï¿½ADE NUEVO:
 	 * 
 	 * 			- CAPTURA EL VALOR DE PUERTA QUE TIENE CADA PLACA/PUERTO
-	 * 			- SOLO ESTÁ PREPARADO PARA 70 PUERTAS / 5 PLACAS
-	 * 	 		- LAS CARACTERÍSTICAS DE CADA PUERTA ESTÁN EN LA BASE DE DATOS
+	 * 			- SOLO ESTï¿½ PREPARADO PARA 70 PUERTAS / 5 PLACAS
+	 * 	 		- LAS CARACTERï¿½STICAS DE CADA PUERTA ESTï¿½N EN LA BASE DE DATOS
 	 
 	 * ---------------------------------------------------------------------------------------------------------------------------
 	 */
@@ -92,20 +96,25 @@ public class Configure extends JFrame{
 	
 	
 	/*
-	 * Parámetros de vídeo
+	 * Parï¿½metros de vï¿½deo
 	 */
 	
-	public static String video_direction  = "";
+	public static String video_direction  = "";//"file:/C://Program Files//consigna_3.0//resources//video.mpg";
 	
 	
-	public static int weigth_pixels = 0;
+	public static int weigth_aplicacion = 0;
 	
-	public static int height_pixels = 0;
+	public static int height_aplicacion = 0;
+	
+	
+	public static int weight_simple_screen = 0;
+	
+	public static int height_simple_screen = 0;
 	
 			
-	public static int weight_origin = 0;
+	public static int weight_double_screen = 0;
 	
-	public static int height_origin = 0;
+	public static int height_double_screen = 0;
 	
 	
 	public static int screen_position_weight = 0;
@@ -114,24 +123,21 @@ public class Configure extends JFrame{
 	
 	
 	/*
-	 * Tiempo de duración vídeo
+	 * Tiempo de duraciï¿½n vï¿½deo
 	 */
 	
 	public static int video_time = 0;
 	
 	
 	/*
-	 * Pantalla se divide:
-	 * 
-	 * 		- Arriba Video
-	 * 		- Abajo consola
+	 * Pantalla se doble:
 	 */
 	
-	public static String pantalla_doble = "";
+	public static String double_screen = "";
 	
 	
 	/*
-	 * Parámetros servicios externos (Pendiente de parametrizar)
+	 * Parï¿½metros servicios externos (Pendiente de parametrizar)
 	 */
 	
 	public static int max_digitos_cod_pedido = 9;

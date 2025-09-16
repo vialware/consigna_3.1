@@ -26,20 +26,27 @@ public class ProtocolImpl implements Protocol {
     private void onMessage() {  
         if (tail!=0) {  
             
-        	String message = getMessage(buffer, tail); 
-        	
+        	String message = getMessage(buffer, tail);     	
         	Pattern pat1 = Pattern.compile("closed");
             Matcher mat1 = pat1.matcher(message);
             Pattern pat2 = Pattern.compile("opened");
             Matcher mat2 = pat2.matcher(message);
+            Pattern pat3 = Pattern.compile("OFF");
+            Matcher mat3 = pat3.matcher(message);
           
-            if (mat1.find()) {           	
-           	
+            if (mat1.find()) {           	 	
             	estado_puerta="CERRADA";           
             }else{
             	if (mat2.find()) {           	
-
             	estado_puerta="ABIERTA";	          
+            	}else {
+            		if (mat3.find()) {           	
+                    	estado_puerta="OFF";
+            		}else {        			
+            			if (message.equals(null)) {           	
+                         estado_puerta="OFF"; 
+            			}
+            		}
             	}
             }
             
